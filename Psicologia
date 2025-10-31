@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio — Psicología (Julián)</title>
+
+  <!-- Fuente -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-1: #E3F2FD;  /* azul claro */
+      --bg-2: #F0F4F8;  /* gris suave */
+      --accent: #4A90E2; /* azul más intenso para títulos o resaltes */
+      --text: #2C2C2C;
+      --muted: #6B6B6B;
+      --max-width: 1100px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:var(--text);
+      background: linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    .page {
+      width:100%;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+    }
+
+    header {
+      position:fixed;
+      top:18px;
+      left:50%;
+      transform:translateX(-50%);
+      width:calc(min(1200px, 92%));
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      z-index:50;
+      pointer-events:none; 
+    }
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      background: rgba(255,255,255,0.6);
+      padding:8px 14px;
+      border-radius:14px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      backdrop-filter: blur(4px);
+    }
+    .dot {
+      width:34px;height:34px;border-radius:8px;background:linear-gradient(180deg,var(--bg-1),var(--bg-2));
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);
+      border:1px solid rgba(0,0,0,0.03)
+    }
+    .brand h1{font-size:16px;margin:0;font-weight:700}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    .section {
+      width:100%;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:80px 20px;
+      border-bottom:1px solid rgba(0,0,0,0.02);
+    }
+
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+    }
+
+    .hero{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+    .kicker{
+      display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(74,144,226,0.1);color:var(--accent);font-weight:700;font-size:13px;
+    }
+    .title{
+      font-size:48px;margin:0 0 18px 0;line-height:1.05;color:var(--accent);
+    }
+    .subtitle{font-size:20px;color:var(--muted);margin:0 0 22px 0}
+
+    .about{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .section-title{
+      margin:0 0 18px 0;font-size:22px;font-weight:700;
+    }
+
+    .two-col{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:28px;
+      align-items:start;
+    }
+    .card{
+      background:linear-gradient(180deg, white, #fff);
+      border-radius:12px;padding:22px;border:1px solid rgba(0,0,0,0.04);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+    }
+    .list-item{margin-bottom:16px}
+    .list-item h4{margin:0;font-size:15px}
+    .list-item p{margin:6px 0 0 0;color:var(--muted);font-size:14px}
+
+    .skills-projects{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:28px;
+      align-items:start;
+    }
+    .skills {
+      display:flex;flex-direction:column;gap:12px;
+    }
+    .skill-badge{
+      display:inline-block;padding:8px 10px;border-radius:999px;border:1px solid rgba(0,0,0,0.06);
+      font-size:13px;margin:6px 6px 6px 0;background:#fff;
+    }
+
+    .final{
+      display:flex;flex-direction:column;gap:18px;align-items:flex-start;
+    }
+    .contact {
+      display:flex;gap:12px;align-items:center;margin-top:10px;
+      flex-wrap:wrap;
+    }
+    .contact .plain { color:var(--muted); font-weight:700; letter-spacing:0.2px; }
+
+    @media (max-width:1100px){
+      .two-col{grid-template-columns:1fr}
+      .skills-projects{grid-template-columns:1fr}
+    }
+    @media (max-width:520px){
+      .title{font-size:32px}
+      .hero{padding:60px 18px}
+      header{left:50%;transform:translateX(-50%);width:94%}
+    }
+
+    .section-sep {
+      height:18px; width:100%; background:linear-gradient(90deg, transparent, rgba(0,0,0,0.02), transparent);
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="dot">Ψ</div>
+      <div>
+        <h1>Portfolio — Psicología</h1>
+        <p>Boceto — Julián Mandel</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <!-- ===== 1: Portada ===== -->
+    <section class="section hero">
+      <span class="kicker">Estudiante • Psicología (sec.)</span>
+      <h2 class="title">Portfolio — Psicología</h2>
+      <p class="subtitle">Mi nombre es Julián Micael Mandel, tengo 17 años y estoy finalizando 5to año de secundaria en La ORT. Planeo estudiar Psicología en la UV para continuar aprendiendo sobre la mente y las emociones.</p>
+    </section>
+
+    <div class="section-sep"></div>
+
+    <!-- ===== 2: Sobre mí ===== -->
+    <section class="section about">
+      <h3 class="section-title">Sobre mí</h3>
+      <p>Durante mucho tiempo sentí que no encajaba y me sentía aislado, hasta que comencé a interesarme en cómo sentimos estas emociones. Me ayudó a entenderme a mí mismo, comprender a los demás y consolidar un noviazgo homosexual.</p>
+      <p>Soy curioso, empático, flexible y me encanta aprender sobre la mente humana.</p>
+    </section>
+
+    <div class="section-sep"></div>
+
+    <!-- ===== 3: Formación y Experiencias ===== -->
+    <section class="section">
+      <h3 class="section-title">Formación y Experiencias</h3>
+      <div class="two-col">
+        <div class="card">
+          <h4>Formación académica</h4>
+          <div class="list-item">
+            <h4>Secundario — La ORT (2025)</h4>
+            <p>Finalizando 5to año. Orientación general, preparación para universidad.</p>
+          </div>
+          <div class="list-item">
+            <h4>Estudio por interés propio</h4>
+            <p>Investigación personal sobre psicología, comportamiento humano y comprensión de emociones.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4>Intereses prácticos</h4>
+          <div class="list-item">
+            <h4>Origami y poesía</h4>
+            <p>Hobby creativo que desarrolla concentración, paciencia y análisis personal.</p>
+          </div>
+          <div class="list-item">
+            <h4>Reflexión personal</h4>
+            <p>Observar y escribir sobre mis propias emociones y pensamientos me ayuda a comprender mejor a los demás.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-sep"></div>
+
+    <!-- ===== 4: Habilidades y Proyectos ===== -->
+    <section class="section">
+      <h3 class="section-title">Habilidades y Proyectos</h3>
+      <div class="skills-projects">
+        <div class="card">
+          <h4>Habilidades</h4>
+          <div class="skills">
+            <strong>Habilidades técnicas / académicas</strong>
+            <div>
+              <span class="skill-badge">Análisis de comportamiento</span>
+              <span class="skill-badge">Escritura de poesía y reflexiones</span>
+            </div>
+            <strong>Habilidades blandas</strong>
+            <div>
+              <span class="skill-badge">Empatía</span>
+              <span class="skill-badge">Curiosidad</span>
+              <span class="skill-badge">Flexibilidad</span>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Proyectos / Actividades</h4>
+          <p style="color:var(--muted)">Exploración personal sobre emociones y pensamientos, observación de comportamientos, creación de poesía y origamis como herramientas de reflexión.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-sep"></div>
+
+    <!-- ===== 5: Mensaje final y Contacto ===== -->
+    <section class="section final">
+      <h3 class="section-title">En resumen</h3>
+      <div class="card" style="width:100%">
+        <p>Todo lo que hacemos y sentimos es increíble y digno de análisis. La Psicología me permite entender mejor a los demás y a mí mismo, y compartir ese aprendizaje con quienes me rodean.</p>
+        <div class="contact">
+          <div class="plain">Contacto: @micael.mandel (Instagram)</div>
+          <div style="color:var(--muted)">• Edad: 17</div>
+          <div style="color:var(--muted)">• Objetivo: Estudiar Psicología en la UV</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>

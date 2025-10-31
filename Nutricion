@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio — Nutrición (Santino)</title>
+
+  <!-- Fuente -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --beige-1: #FBF6F0;
+      --beige-2: #F3EAE0;
+      --green: #7BA37A;
+      --text: #2C2C2C;
+      --muted: #6B6B6B;
+      --max-width: 1100px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:var(--text);
+      background: linear-gradient(180deg, var(--beige-1) 0%, var(--beige-2) 100%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    .page {
+      width:100%;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+    }
+
+    header {
+      position:fixed;
+      top:18px;
+      left:50%;
+      transform:translateX(-50%);
+      width:calc(min(1200px, 92%));
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      z-index:50;
+      pointer-events:none; 
+    }
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      background: rgba(255,255,255,0.6);
+      padding:8px 14px;
+      border-radius:14px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      backdrop-filter: blur(4px);
+    }
+    .dot {
+      width:34px;height:34px;border-radius:8px;background:linear-gradient(180deg,var(--beige-1),var(--beige-2));
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--green);
+      border:1px solid rgba(0,0,0,0.03)
+    }
+    .brand h1{font-size:16px;margin:0;font-weight:700}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    .section {
+      width:100%;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:80px 20px;
+      border-bottom:1px solid rgba(0,0,0,0.02);
+    }
+
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+    }
+
+    .hero{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+    .kicker{
+      display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(123,163,122,0.08);color:var(--green);font-weight:700;font-size:13px;
+    }
+    .title{
+      font-size:48px;margin:0 0 18px 0;line-height:1.05;
+    }
+    .subtitle{font-size:20px;color:var(--muted);margin:0 0 22px 0}
+
+    .about{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .section-title{
+      margin:0 0 18px 0;font-size:22px;font-weight:700;
+    }
+
+    .two-col{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:28px;
+      align-items:start;
+    }
+    .card{
+      background:linear-gradient(180deg, white, #fff);
+      border-radius:12px;padding:22px;border:1px solid rgba(0,0,0,0.04);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+    }
+    .list-item{margin-bottom:16px}
+    .list-item h4{margin:0;font-size:15px}
+    .list-item p{margin:6px 0 0 0;color:var(--muted);font-size:14px}
+
+    .skills-projects{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:28px;
+      align-items:start;
+    }
+    .skills {
+      display:flex;flex-direction:column;gap:12px;
+    }
+    .skill-badge{
+      display:inline-block;padding:8px 10px;border-radius:999px;border:1px solid rgba(0,0,0,0.06);
+      font-size:13px;margin:6px 6px 6px 0;background:#fff;
+    }
+
+    .final{
+      display:flex;flex-direction:column;gap:18px;align-items:flex-start;
+    }
+    .contact {
+      display:flex;gap:12px;align-items:center;margin-top:10px;
+      flex-wrap:wrap;
+    }
+    .contact .plain { color:var(--muted); font-weight:700; letter-spacing:0.2px; }
+
+    @media (max-width:1100px){
+      .two-col{grid-template-columns:1fr}
+      .skills-projects{grid-template-columns:1fr}
+    }
+    @media (max-width:520px){
+      .title{font-size:32px}
+      .hero{padding:60px 18px}
+      header{left:50%;transform:translateX(-50%);width:94%}
+    }
+
+    .section-sep {
+      height:18px; width:100%; background:linear-gradient(90deg, transparent, rgba(0,0,0,0.02), transparent);
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="dot">N</div>
+      <div>
+        <h1>Portfolio — Nutrición</h1>
+        <p>Boceto — Santino Garrido Bucafusco</p>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;pointer-events:none;">
+      <div style="padding:8px 12px;border-radius:10px;background:rgba(255,255,255,0.6);font-weight:700;font-size:13px;">Inicio</div>
+      <div style="padding:8px 12px;border-radius:10px;background:rgba(255,255,255,0.6);font-weight:700;font-size:13px;">Sobre mí</div>
+      <div style="padding:8px 12px;border-radius:10px;background:rgba(255,255,255,0.6);font-weight:700;font-size:13px;">Formación</div>
+      <div style="padding:8px 12px;border-radius:10px;background:rgba(255,255,255,0.6);font-weight:700;font-size:13px;">Proyectos</div>
+      <div style="padding:8px 12px;border-radius:10px;background:rgba(255,255,255,0.6);font-weight:700;font-size:13px;">Contacto</div>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <!-- ===== 1: Portada ===== -->
+    <section class="section hero">
+      <span class="kicker">Estudiante • Nutrición (sec.)</span>
+      <h2 class="title">Portfolio — Nutrición</h2>
+      <p class="subtitle">Mi nombre es Santino. Tengo 17 años, estoy terminando el secundario y en breve empezaré mis estudios en la Facultad de Medicina (UBA) con la idea de formarme en nutrición y salud.</p>
+    </section>
+
+    <div class="section-sep"></div>
+
+    <!-- ===== 2: Sobre mí ===== -->
+    <section class="section about">
+      <h3 class="section-title">Sobre mí</h3>
+      <p>Soy una persona curiosa y práctica: me intereso mucho por la alimentación y cómo influye en el rendimiento físico y el bienestar mental. Gran parte de lo que aprendí hasta ahora vino de videos y creadores que sigo; busco combinar ese aprendizaje informal con una formación académica sólida.</p>
+         </section>
+
+    <div class="section-sep"></div>
+
+    <!-- ===== 3: Formación y Experiencias ===== -->
+    <section class="section">
+      <h3 class="section-title">Formación y Experiencias</h3>
+      <div class="two-col">
+        <div class="card">
+          <h4>Formación académica</h4>
+          <div class="list-item">
+            <h4>Escuela Secundaria — En curso (2025)</h4>
+            <p>Actualmente finalizando el secundario. Plan de estudios orientado a ciencias sociales/ciencias naturales.</p>
+          </div>
+          <div class="list-item">
+            <h4>Autodidacta: Recursos y creadores</h4>
+            <p>Aprendizaje continuo a través de videos y creadores especializados en nutrición, entrenamiento y ciencia aplicada.</p>
+          </div>
+          <div class="list-item">
+            <h4>Objetivo académico</h4>
+            <p>Ingresar y estudiar en la Facultad de Medicina (UBA) con orientación hacia la nutrición y la salud pública.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4>Experiencias / Intereses prácticos</h4>
+          <div class="list-item">
+            <h4>Entrenamiento y observación personal</h4>
+            <p>Al empezar a entrenar noté muchas interacciones entre alimentación y rendimiento; esa curiosidad me llevó a investigar más y a diseñar prácticas personales.</p>
+          </div>
+          <div class="list-item">
+            <h4>Proyectos escolares</h4>
+            <p>Trabajos y presentaciones relacionadas con hábitos saludables y difusión de información simple y práctica para compañeros.</p>
+          </div>
+          <div class="list-item">
+            <h4>Voluntariado / Futuro</h4>
+            <p>Interés en participar en actividades comunitarias relacionadas con educación alimentaria cuando surja la oportunidad.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-sep"></div>
+
+    <!-- ===== 4: Habilidades y Proyectos ===== -->
+    <section class="section">
+      <h3 class="section-title">Habilidades y Proyectos</h3>
+      <div class="skills-projects">
+        <div class="card">
+          <h4>Habilidades</h4>
+          <div class="skills">
+            <strong>Habilidades técnicas</strong>
+            <div>
+              <span class="skill-badge">Búsqueda y síntesis de información</span>
+              <span class="skill-badge">Planificación básica de comidas</span>
+              <span class="skill-badge">Seguimiento de rutinas</span>
+            </div>
+            <strong>Habilidades blandas</strong>
+            <div>
+              <span class="skill-badge">Curiosidad</span>
+              <span class="skill-badge">Comunicación clara</span>
+              <span class="skill-badge">Disciplina</span>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Proyectos / Trabajo escolar</h4>
+          <p style="color:var(--muted)">- Presentación sobre hábitos de desayuno para compañeros.<br>- Ficha simple para medir progresos en entrenamiento (registro semanal).<br>- Pequeñas guías prácticas con tips para mejorar la alimentación sin grandes cambios.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-sep"></div>
+
+    <!-- ===== 5: Reflexión final y Contacto ===== -->
+    <section class="section final">
+      <h3 class="section-title">Reflexión / En resumen</h3>
+      <div class="card" style="width:100%">
+        <p>Creo que la nutrición es un tema que mucha gente debería conocer mejor: no se trata solo de seguir modas o dietas, sino de comprender cómo pequeñas decisiones diarias influyen en la energía, el rendimiento y la salud a largo plazo. Me interesa aprender para poder compartir esa información de forma clara y accesible.</p>
+        <p style="color:var(--muted)">En el futuro espero combinar la formación universitaria con iniciativas de divulgación y educación alimentaria.</p>
+        <div class="contact">
+          <div class="plain">Correo: sgb140182@gmail.com</div>
+          <div style="color:var(--muted)">• Edad: 17</div>
+          <div style="color:var(--muted)">• Objetivo: Estudiar en Facultad de Medicina (UBA)</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
